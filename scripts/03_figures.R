@@ -26,7 +26,6 @@ agg      <- readWave("data/agg.wav")
 adv      <- readWave("data/adv.wav")
 playback <- readWave("data/playback.wav")
 
-
 dir.create("outputs/figures", recursive = TRUE, showWarnings = FALSE)
 
 # Figure 1 was created in QGIS.
@@ -45,19 +44,19 @@ oscillo(playback, colwave = "black", alab = "",      title = "Playback stimulus"
 
 # Kaplan-Meier curves: cumulative proportion that exited/moved, censored trials shown as crosses
 km_plot <- function(dat, time_col, xlab, max_time) {
-  fit <- survfit(Surv(dat[[time_col]], dat$event) ~ Range, data = dat)
+  fit <- survfit(Surv(dat[[time_col]], dat$event) ~ range, data = dat)
   km <- data.frame(
     time       = fit$time,
     prop_event = 1 - fit$surv,
     n.censor   = fit$n.censor,
-    Range      = sub("Range=", "", rep(names(fit$strata), fit$strata))
+    range      = sub("range=", "", rep(names(fit$strata), fit$strata))
   )
   # start each curve at time 0
   km <- rbind(data.frame(time = 0, prop_event = 0, n.censor = 0,
-                         Range = unique(km$Range)), km)
-  km <- km[order(km$Range, km$time), ]
-
-  ggplot(km, aes(x = time, y = prop_event, color = Range, linetype = Range)) +
+                         range = unique(km$range)), km)
+  km <- km[order(km$range, km$time), ]
+  
+  ggplot(km, aes(x = time, y = prop_event, color = range, linetype = range)) +
     geom_step(linewidth = 1.2) +
     geom_point(data = subset(km, n.censor > 0), shape = 3, size = 4, stroke = 1.2,
                show.legend = FALSE) +
@@ -90,7 +89,7 @@ fig4a <- km_plot(emergence, "latency", "Latency to exit shelter (s)", 1200) +
 
 ## Figure 4B: Latency to first movement
 latency_move <- movement %>%
-  filter(measure == "Latency", !is.na(value)) %>%
+  filter(measure == "latency", !is.na(value)) %>%
   mutate(event = ifelse(value == 1800, 0, 1))     # 0 = did not move within 1800 s
 
 fig4b <- km_plot(latency_move, "value", "Latency to first movement (s)", 1800) +
@@ -99,15 +98,15 @@ fig4b <- km_plot(latency_move, "value", "Latency to first movement (s)", 1800) +
 
 ## Figure 4C: Number of jumps (mean ± SE of individual means)
 summary_jumps <- movement %>%
-  filter(measure == "Jumps") %>%
-  group_by(ID, Range) %>%
+  filter(measure == "jumps") %>%
+  group_by(id, range) %>%
   summarise(mean_jumps = mean(value, na.rm = TRUE), .groups = "drop") %>%
-  group_by(Range) %>%
+  group_by(range) %>%
   summarise(Mean = mean(mean_jumps, na.rm = TRUE),
             SE   = sd(mean_jumps, na.rm = TRUE) / sqrt(n()),
             .groups = "drop")
 
-fig4c <- ggplot(summary_jumps, aes(x = Range, y = Mean, fill = Range)) +
+fig4c <- ggplot(summary_jumps, aes(x = range, y = Mean, fill = range)) +
   geom_col(width = 0.5, alpha = 0.9, color = "black") +
   geom_point(size = 5, shape = 18, color = "black") +
   geom_errorbar(aes(ymin = Mean - SE, ymax = Mean + SE), width = 0.15, linewidth = 1) +
@@ -130,7 +129,8 @@ figure4 <- ggarrange(fig4a, fig4b, fig4c,
                      font.label = list(size = 18, color = "black", face = "bold", family = "Arial"))
 figure4
 
-#ggsave("outputs/figures/figure4.pdf", plot = figure4,height = 11, width = 25, units = "cm", device = cairo_pdf)
+ggsave("outputs/figures/figure4.pdf", plot = figure4,
+       height = 11, width = 25, units = "cm", device = cairo_pdf)
 
 
 #### Figure 5: Proportion of aggressive calls ####
@@ -156,23 +156,24 @@ figure5 <- ggplot(acoustics, aes(x = population, y = proportion_aggressive, fill
            label = "italic(P) < 0.001", parse = TRUE, size = 5)
 figure5
 
-#ggsave("outputs/figures/figure5.pdf", plot = figure5,width = 10, height = 12, units = "cm", device = cairo_pdf)
+ggsave("outputs/figures/figure5.pdf", plot = figure5,
+       width = 10, height = 12, units = "cm", device = cairo_pdf)
 
 
 #### Figure S1: Individual means of repeatable behaviors ####
 ind_means <- function(dat, value_col) {
   dat %>%
     filter(!is.na(.data[[value_col]])) %>%
-    group_by(ID, Range) %>%
+    group_by(id, range) %>%
     summarise(ind_mean = mean(.data[[value_col]]), .groups = "drop")
 }
 
 exit_ind <- ind_means(emergence, "latency")
-move_ind <- ind_means(filter(movement, measure == "Latency"), "value")
-jump_ind <- ind_means(filter(movement, measure == "Jumps"), "value")
+move_ind <- ind_means(filter(movement, measure == "latency"), "value")
+jump_ind <- ind_means(filter(movement, measure == "jumps"), "value")
 
 ## Figure S1A: Latency to exit shelter
-S1_exit <- ggplot(exit_ind, aes(x = Range, y = ind_mean, fill = Range)) +
+S1_exit <- ggplot(exit_ind, aes(x = range, y = ind_mean, fill = range)) +
   geom_boxplot(width = 0.5, alpha = 0.9, color = "black", linewidth = 0.8,
                outlier.shape = NA) +
   geom_point(position = position_jitter(width = 0.15, height = 0, seed = 123),
@@ -190,7 +191,7 @@ S1_exit <- ggplot(exit_ind, aes(x = Range, y = ind_mean, fill = Range)) +
            label = "italic(P) == 0.031", parse = TRUE, size = 5)
 
 ## Figure S1B: Latency to first movement
-S1_move <- ggplot(move_ind, aes(x = Range, y = ind_mean, fill = Range)) +
+S1_move <- ggplot(move_ind, aes(x = range, y = ind_mean, fill = range)) +
   geom_boxplot(width = 0.5, alpha = 0.9, color = "black", linewidth = 0.8,
                outlier.shape = NA) +
   geom_point(position = position_jitter(width = 0.15, height = 0, seed = 123),
@@ -208,7 +209,7 @@ S1_move <- ggplot(move_ind, aes(x = Range, y = ind_mean, fill = Range)) +
            label = "italic(P) == 0.77", parse = TRUE, size = 5)
 
 ## Figure S1C: Number of jumps
-S1_jumps <- ggplot(jump_ind, aes(x = Range, y = ind_mean, fill = Range)) +
+S1_jumps <- ggplot(jump_ind, aes(x = range, y = ind_mean, fill = range)) +
   geom_boxplot(width = 0.5, alpha = 0.9, color = "black", linewidth = 0.8,
                outlier.shape = NA) +
   geom_point(position = position_jitter(width = 0.15, height = 0, seed = 123),
@@ -230,4 +231,5 @@ figureS1 <- ggarrange(S1_exit, S1_move, S1_jumps,
                       font.label = list(size = 18, color = "black", face = "bold"))
 figureS1
 
-#ggsave("outputs/figures/figureS1.pdf", plot = figureS1,height = 11, width = 25, units = "cm", device = cairo_pdf)
+#ggsave("outputs/figures/figureS1.pdf", plot = figureS1,
+height = 11, width = 25, units = "cm", device = cairo_pdf)

@@ -8,27 +8,34 @@
 ####################
 
 #####Packages
-#install.packages("Hmisc")
+#install.packages(c("Hmisc", "dplyr"))
+
 library(Hmisc)
+library(dplyr)
+
 
 
 #####Load Data
+
 #Traits together in one spreadsheet
-All_Traits <- read.csv("data/all_traits.csv")
+all_traits <- read.csv("data/all_traits.csv")
+
+
+#####Body mass vs SVL (Methods)
+cor.test(all_traits$mass, all_traits$svl, method = "pearson")
+# r = 0.93, df = 79, P < 0.001
 
 
 #####Correlation analysis
 
-Trait_means <- All_Traits %>%
+trait_means <- all_traits %>%
   mutate(
-    LatencyExit = rowMeans(select(., LatencyExit1, LatencyExit2), na.rm = TRUE),
-    LatencyMovement = rowMeans(select(., LatencyMovement1, LatencyMovement2), na.rm = TRUE),
-    Jump = rowMeans(select(., Jump1, Jump2), na.rm = TRUE)
+    latency_exit = rowMeans(select(., latency_exit1, latency_exit2), na.rm = TRUE),
+    latency_movement = rowMeans(select(., latency_movement1, latency_movement2), na.rm = TRUE),
+    jump = rowMeans(select(., jump1, jump2), na.rm = TRUE)
   )
 
-traits <- Trait_means[, c("LatencyExit", "LatencyMovement", "Jump", "Aggressive")]
+traits <- trait_means[, c("latency_exit", "latency_movement", "jump", "aggressive")]
 
-cor(traits, method = "spearman", use = "complete.obs")
 
 rcorr(as.matrix(traits), type = "spearman")
-

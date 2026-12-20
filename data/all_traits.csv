@@ -1,4 +1,4 @@
-ID,Population,Range,Year,Mass,SVL,LatencyExit1 ,LatencyExit2,LatencyMovement1,LatencyMovement2,Jump1,Jump2,Aggressive
+id,population,range,year,mass,svl,latency_exit1,latency_exit2,latency_movement1,latency_movement2,jump1,jump2,aggressive
 hyci_van_1,Vanderburgh,Expanded,2004,4.7,44.8,282,39,6.691,19.954,11,6,0.3862
 hyci_van_2,Vanderburgh,Expanded,2004,10.4,55.5,182,85,146.981,283.299,11,11,0.1951
 hyci_van_3,Vanderburgh,Expanded,2004,3.9,41.2,31,296,3.721,4.188,8,9,0.0866
@@ -33,7 +33,7 @@ hyci_alex_9,Alexander,Historical,1942,6.6,48.8,1200,75,3.337,89.506,4,0,0.03947
 hyci_ball_1,Ballard,Historical,1963,4.6,45.6,188,1200,11.595,17.067,3,0,0.8
 hyci_ball_2,Ballard,Historical,1963,4.9,45.3,206,113,7.057,127.161,9,5,0.5918
 hyci_ball_3,Ballard,Historical,1963,4.4,42.9,573,380,31.515,62.462,10,3,0.08602
-hyci_ball_4,Ballard,Historical,1963,4.3,43.2,35,108,32.766,31.882,9,8,0.847
+hyci_ball_4,Ballard,Historical,1963,4.3,43.2,35,108,32.766,31.882,9,8,0.0847
 hyci_ball_5,Ballard,Historical,1963,4.4,43.8,14,67,35.753,4.721,5,1,0
 hyci_ball_6,Ballard,Historical,1963,4.9,45.2,74,1200,33.467,6.39,6,11,0.8072
 hyci_ball_7,Ballard,Historical,1963,4.1,42,42,93,5.438,1800,1,0,0
@@ -63,7 +63,7 @@ hyci_hop_10,Hopkins,Expanded,2014,7.9,52.6,58,14,120.237,123.423,14,9,0.05357
 hyci_craw_1,Crawford,Expanded,2020,6.2,48.8,83,817,26.093,81.698,13,6,0.7157
 hyci_craw_2,Crawford,Expanded,2020,5.9,48.1,53,71,54.521,23.123,3,4,0.3539
 hyci_craw_3,Crawford,Expanded,2020,6.8,49.4,26,358,7.174,1.802,2,1,0.57317
-hyci_craw_4,Crawford,Expanded,2020,6.4,45,55,17,2.819,4.271,8,7,0.66667
+hyci_craw_4,Crawford,Expanded,2020,6.4,45,55,17,2.819,4.271,8,7,0.6316
 hyci_craw_5,Crawford,Expanded,2020,7.3,49.4,137,106,7.541,1.035,8,16,0.2432
 hyci_craw_6,Crawford,Expanded,2020,6.7,50.4,41,35,4.721,24.841,8,5,0.4594
 hyci_craw_7,Crawford,Expanded,2020,7,50.7,5,440,37.371,13.196,19,2,0.328
@@ -80,5 +80,3 @@ hyci_web_7,Webster,Expanded,2024,8.6,52.6,1200,1200,1800,761.695,0,0,0.3703
 hyci_web_8,Webster,Expanded,2024,12,58.5,359,155,47.547,57.641,1,4,0.1909
 hyci_web_9,Webster,Expanded,2024,5.5,47.6,128,24,56.356,141.208,6,4,0.1639
 hyci_web_10,Webster,Expanded,2024,6.5,49.5,253,57,6.64,43.978,14,12,0
-,,,,,,,,,,,,
-,,,,,,,,,,,,
