@@ -231,5 +231,5 @@ figureS1 <- ggarrange(S1_exit, S1_move, S1_jumps,
                       font.label = list(size = 18, color = "black", face = "bold"))
 figureS1
 
-#ggsave("outputs/figures/figureS1.pdf", plot = figureS1,
+ggsave("outputs/figures/figureS1.pdf", plot = figureS1,
 height = 11, width = 25, units = "cm", device = cairo_pdf)
